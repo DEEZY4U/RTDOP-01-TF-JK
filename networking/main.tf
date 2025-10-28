@@ -56,3 +56,25 @@ resource "aws_internet_gateway" "dev_rtdop_01_internet_gateway" {
     Name = "dev-rtdop-01-igw"
   }
 }
+
+# Set Public Route Table
+resource "aws_route_table" "dev_rtdop_01_public_route_table" {
+  vpc_id = aws_vpc.dev_rtdop_01_vpc_us_west_2.id
+  route = {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.dev_rtdop_01_internet_gateway.id
+  }
+
+  tags = {
+    Name = "dev-rtdop-01-public-rt"
+  }
+}
+
+# Set Private Route Table
+resource "aws_route_table" "dev_rtdop_01_private_route_table" {
+  vpc_id = aws_vpc.dev_rtdop_01_vpc_us_west_2.id
+
+  tags = {
+    Name = "dev-rtdop-01-private-rt"
+  }
+}
