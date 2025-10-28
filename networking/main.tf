@@ -5,7 +5,7 @@ variable "cidr_private_subnet" {}
 variable "eu_availability_zone" {}
 
 output "dev_rtdop_01_vpc_id" {
-  value = aws_vpc.dev_rtdop_01_vpc_eu_west_2.id
+  value = aws_vpc.dev_rtdop_01_vpc_us_west_2.id
 }
 
 output "dev_rtdop_01_public_subnets" {
@@ -16,7 +16,7 @@ output "dev_rtdop_01_private_subnets" {
   value = aws_subnet.dev_rtdop_01_private_subnets.*.id
 }
 
-resource "aws_vpc" "dev_rtdop_01_vpc_eu_west_2" {
+resource "aws_vpc" "dev_rtdop_01_vpc_us_west_2" {
   cidr_block = var.vpc_cidr
 
   tags = {
@@ -27,7 +27,7 @@ resource "aws_vpc" "dev_rtdop_01_vpc_eu_west_2" {
 # Set Public Subnet
 resource "aws_subnet" "dev_rtdop_01_public_subnets" {
   count             = length(var.cidr_public_subnet)
-  vpc_id            = aws_vpc.dev_rtdop_01_vpc_eu_west_2.id
+  vpc_id            = aws_vpc.dev_rtdop_01_vpc_us_west_2.id
   cidr_block        = element(var.cidr_public_subnet, count.index)
   availability_zone = element(var.eu_availability_zone, count.index)
 
@@ -39,7 +39,7 @@ resource "aws_subnet" "dev_rtdop_01_public_subnets" {
 # Set Private Subnet
 resource "aws_subnet" "dev_rtdop_01_private_subnets" {
   count             = length(var.cidr_private_subnet)
-  vpc_id            = aws_vpc.dev_rtdop_01_vpc_eu_west_2.id
+  vpc_id            = aws_vpc.dev_rtdop_01_vpc_us_west_2.id
   cidr_block        = element(var.cidr_private_subnet, count.index)
   availability_zone = element(var.eu_availability_zone, count.index)
 
