@@ -47,3 +47,12 @@ resource "aws_subnet" "dev_rtdop_01_private_subnets" {
     Name = "dev-rtdop-01-private-subnet-${count.index + 1}"
   }
 }
+
+# Set Internet Gateway
+resource "aws_internet_gateway" "dev_rtdop_01_internet_gateway" {
+  vpc_id = aws_vpc.dev_rtdop_01_vpc_us_west_2.id
+
+  tags = {
+    Name = "dev-rtdop-01-igw"
+  }
+}
