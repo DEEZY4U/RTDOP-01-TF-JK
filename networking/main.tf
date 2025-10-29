@@ -60,7 +60,7 @@ resource "aws_internet_gateway" "dev_rtdop_01_internet_gateway" {
 # Set Public Route Table
 resource "aws_route_table" "dev_rtdop_01_public_route_table" {
   vpc_id = aws_vpc.dev_rtdop_01_vpc_us_west_2.id
-  route = {
+  route {
     cidr_block = "0.0.0.0/0"
     gateway_id = aws_internet_gateway.dev_rtdop_01_internet_gateway.id
   }
@@ -70,6 +70,13 @@ resource "aws_route_table" "dev_rtdop_01_public_route_table" {
   }
 }
 
+# Set Route Table Association: Public Subnets
+resource "aws_route_table_association" "dev_rtdop_01_public_rt_subnet_association" {
+  route_table_id = aws_route_table.dev_rtdop_01_public_route_table.id
+  count          = length(aws_subnet.dev_rtdop_01_public_subnets)
+  subnet_id      = aws_subnet.dev_rtdop_01_public_subnets[count.index].id
+}
+
 # Set Private Route Table
 resource "aws_route_table" "dev_rtdop_01_private_route_table" {
   vpc_id = aws_vpc.dev_rtdop_01_vpc_us_west_2.id
@@ -77,4 +84,11 @@ resource "aws_route_table" "dev_rtdop_01_private_route_table" {
   tags = {
     Name = "dev-rtdop-01-private-rt"
   }
+}
+
+# Set Route Table Association: Private Subnets
+resource "aws_route_table_association" "dev_rtdop_01_private_rt_subnet_association" {
+  route_table_id = aws_route_table.dev_rtdop_01_private_route_table.id
+  count          = length(aws_subnet.dev_rtdop_01_private_subnets)
+  subnet_id      = aws_subnet.dev_rtdop_01_private_subnets[count.index].id
 }
