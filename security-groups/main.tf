@@ -7,7 +7,7 @@ output "sg_ec2_sg_ssh_http_id" {
 }
 
 output "sg_ec2_jenkins_sg_id" {
-  value = aws_security_group.ec2_jenkins_sg_port
+  value = aws_security_group.ec2_jenkins_sg_port.id
 }
 
 resource "aws_security_group" "ec2_sg_ssh_http" {
