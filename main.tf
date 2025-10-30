@@ -13,3 +13,15 @@ module "security-groups" {
   ec2_jenkins_sg_name = "SG for Jenkins Port"
   vpc_id              = module.networking.dev_rtdop_01_vpc_id
 }
+
+module "ec2-jenkins" {
+  source                    = "./ec2-jenkins"
+  ami_id                    = var.ec2_ami_id
+  instance_type             = "t2.medium"
+  tag_name                  = "Jenkins:Ubuntu"
+  public_key                = var.public_key
+  subnet_id                 = tolist(module.networking.dev_rtdop_01_public_subnets)[0]
+  sg_for_jenkins            = [module.security-groups.sg_ec2_sg_ssh_http_id, module.security-groups.sg_ec2_jenkins_sg_id]
+  enable_public_ip_address  = true
+  user_data_install_jenkins = templatefile("./jenkins-runner/jenkins-installer.sh", {})
+}
