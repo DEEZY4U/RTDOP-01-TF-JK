@@ -25,3 +25,12 @@ module "ec2-jenkins" {
   enable_public_ip_address  = true
   user_data_install_jenkins = templatefile("./jenkins-runner/jenkins-installer.sh", {})
 }
+
+module "lb-target-group" {
+  source = "./lb-target-group"
+  lb_target_group_name = "jenkins-lb-target-group"
+  lb_target_group_port = 8080
+  lb_target_group_protocol = "HTTP"
+  vpc_id = module.networking.dev_rtdop_01_vpc_id
+  ec2_instance_id = module.ec2-jenkins.ec2_jenkins_instance_id
+}
