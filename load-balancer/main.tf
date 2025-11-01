@@ -14,6 +14,14 @@ variable "lb_https_listner_protocol" {}
 variable "dev_rtdop_01_acm_arn" {}
 variable "lb_target_group_attachment_port" {}
 
+output "aws_lb_dns_name" {
+  value = aws_lb.dev_rtdop_01_lb.dns_name
+}
+
+output "aws_lb_zone_id" {
+  value = aws_lb.dev_rtdop_01_lb.zone_id
+}
+
 resource "aws_lb" "dev_rtdop_01_lb" {
   name = var.lb_name
   internal = var.is_external
